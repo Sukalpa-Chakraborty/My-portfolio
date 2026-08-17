@@ -6,6 +6,18 @@ import { useState } from "react";
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
 
+const emailServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const emailTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const emailPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+const getEmailErrorMessage = (error: unknown) => {
+  if (error && typeof error === "object" && "text" in error && typeof error.text === "string") {
+    return error.text;
+  }
+
+  return error instanceof Error ? error.message : "Failed to send message. Please try again.";
+};
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -16,24 +28,34 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!emailServiceId || !emailTemplateId || !emailPublicKey) {
+      console.error("EmailJS is not configured. Add the VITE_EMAILJS_* values to .env.local.");
+      toast.error("The contact form is not configured yet. Please email me directly.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
       await emailjs.send(
-        "service_5ylkvr1",
-        "template_kbzggjm",
+        emailServiceId,
+        emailTemplateId,
         {
+          name: formData.name,
           from_name: formData.name,
+          email: formData.email,
           from_email: formData.email,
+          reply_to: formData.email,
           message: formData.message,
         },
-        "MTpkZ_j7oSO379VbQ"
+        { publicKey: emailPublicKey }
       );
       toast.success("Message sent! I'll get back to you soon.");
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
       console.error("EmailJS error:", error);
-      toast.error("Failed to send message. Please try again.");
+      toast.error(getEmailErrorMessage(error));
     } finally {
       setIsSubmitting(false);
     }
@@ -55,14 +77,14 @@ const Contact = () => {
         <p className="text-center text-muted-foreground text-lg mb-16">
           Have a project in mind? Let's work together!
         </p>
-        
+
         <div className="grid md:grid-cols-2 gap-12">
           <div className="space-y-6 animate-slide-in-left">
             <div className="card-glass p-6 rounded-2xl hover-lift">
               <Mail className="w-12 h-12 text-primary mb-4 animate-float" />
               <h3 className="text-xl font-semibold mb-2">Email Me</h3>
-              <a 
-                href="mailto:sukalpa2005@gmail.com" 
+              <a
+                href="mailto:sukalpa2005@gmail.com"
                 className="text-primary hover:text-primary/80 transition-colors text-lg"
               >
                 sukalpa2005@gmail.com
@@ -104,7 +126,7 @@ const Contact = () => {
                 </a>
               </div>
             </div>
-            
+
             <div className="card-glass p-6 rounded-2xl hover-lift stagger-3">
               <h3 className="text-xl font-semibold mb-4">Quick Info</h3>
               <ul className="space-y-3 text-muted-foreground">
@@ -123,7 +145,7 @@ const Contact = () => {
               </ul>
             </div>
           </div>
-          
+
           <div className="animate-slide-in-right">
             <form onSubmit={handleSubmit} className="card-glass p-8 rounded-2xl space-y-6 hover-lift">
               <div>
@@ -137,7 +159,7 @@ const Contact = () => {
                   className="bg-secondary/50 border-border/50 focus:border-primary transition-colors"
                 />
               </div>
-              
+
               <div>
                 <Input
                   type="email"
@@ -149,7 +171,7 @@ const Contact = () => {
                   className="bg-secondary/50 border-border/50 focus:border-primary transition-colors"
                 />
               </div>
-              
+
               <div>
                 <Textarea
                   name="message"
@@ -161,8 +183,8 @@ const Contact = () => {
                   className="bg-secondary/50 border-border/50 focus:border-primary transition-colors resize-none"
                 />
               </div>
-              
-              <Button 
+
+              <Button
                 type="submit"
                 disabled={isSubmitting}
                 className="w-full group bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-6 rounded-full glow-effect transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"

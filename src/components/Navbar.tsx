@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
     { name: "Services", href: "#services" },
-    { name: "Portfolio", href: "#portfolio" },
+    { name: "Projects", href: "#portfolio" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -58,7 +58,7 @@ const Navbar = () => {
               onClick={() => scrollToSection("#home")}
               className="text-2xl font-bold text-gradient hover:scale-110 transition-all duration-300"
             >
-              SC
+              Sukalpa Chakraborty
             </button>
 
             {/* Desktop Navigation */}
