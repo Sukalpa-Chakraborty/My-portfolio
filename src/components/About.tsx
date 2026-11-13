@@ -20,11 +20,14 @@ const About = () => {
             <p className="text-lg text-muted-foreground leading-relaxed">
               When I'm not coding, you'll find me learning new frameworks, contributing to open-source projects, or staying updated with the latest tech trends.
             </p>
-            <Button 
+            <Button
+              asChild
               className="group bg-secondary hover:bg-secondary/80 text-secondary-foreground font-semibold px-6 py-6 rounded-full transition-all duration-300 hover:scale-105 animate-scale-in stagger-3"
             >
-              <Download className="mr-2 w-5 h-5 group-hover:animate-bounce" />
-              Download Resume
+              <a href="/Sukalpa_Chakraborty_Resume.pdf" download="Sukalpa_Chakraborty_Resume.pdf">
+                <Download className="mr-2 w-5 h-5 group-hover:animate-bounce" />
+                Download Resume
+              </a>
             </Button>
           </div>
           
