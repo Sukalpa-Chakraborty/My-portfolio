@@ -33,6 +33,16 @@ const projects: Project[] = [
     githubUrl: "https://skill-roadmap-90324.web.app/",
     status: "Live",
   },
+  {
+    type: "Education Platform",
+    name: "ExamSphere — Online Exam Management",
+    description:
+      "I built ExamSphere independently to manage online exams for three roles. Teachers create and schedule exams, students take timed assessments and review results, and administrators manage users and classes.",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Firebase Authentication", "Cloud Firestore"],
+    liveUrl: "https://online-exam-management-s-a8527.web.app/",
+    githubUrl: "https://github.com/Sukalpa-Chakraborty/Online-Exam-Management-System",
+    status: "Live",
+  },
 ];
 
 const Portfolio = () => {
