@@ -101,7 +101,7 @@ const Contact = () => {
               <h3 className="text-xl font-semibold mb-4">Connect With Me</h3>
               <div className="flex gap-4">
                 <a
-                  href="https://www.instagram.com/sukalpa.0001/"
+                  href="https://www.instagram.com/sukalpa.404/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-all duration-300 hover:scale-110"
